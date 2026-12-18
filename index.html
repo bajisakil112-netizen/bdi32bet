@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BDI32BET — Arcade Demo</title>
+<style>
+:root{--bg:#080d18;--panel:#111a2b;--panel2:#17243a;--gold:#ffc857;--mint:#57e3b1;--muted:#9aabc2;--white:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1b3150 0,transparent 34%),var(--bg);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,5vw,64px);border-bottom:1px solid #ffffff16;background:#080d18cc;position:sticky;top:0;backdrop-filter:blur(12px);z-index:2}
+.logo{font-weight:900;letter-spacing:1px;font-size:22px}.logo span{color:var(--gold)}.demo{font-size:11px;color:var(--mint);border:1px solid #57e3b155;padding:6px 10px;border-radius:99px}
+main{max-width:1100px;margin:auto;padding:34px 18px 70px}.hero{padding:36px 28px;border:1px solid #ffffff18;border-radius:24px;background:linear-gradient(120deg,#192b45,#111a2b 65%);position:relative;overflow:hidden}
+.hero:after{content:"🎮";position:absolute;right:7%;top:15%;font-size:clamp(70px,13vw,130px);opacity:.16}
+.eyebrow{color:var(--mint);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.05;margin:12px 0}.hero p{color:var(--muted);max-width:560px;line-height:1.7}.score{display:inline-flex;gap:8px;align-items:center;margin-top:12px;background:#080d18a8;border:1px solid #ffffff1a;border-radius:14px;padding:12px 16px;font-weight:700}.score b{color:var(--gold)}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:34px 2px 16px}.section-head h2{margin:0;font-size:22px}.section-head small{color:var(--muted)}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.game{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid #ffffff17;border-radius:18px;padding:20px;min-height:190px}.emoji{font-size:38px}.game h3{margin:12px 0 6px}.game p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.game button{margin-top:16px;border:0;border-radius:10px;padding:10px 14px;background:var(--gold);color:#241a06;font-weight:800;cursor:pointer}.game button:hover{filter:brightness(1.08)}
+.notice{margin-top:22px;padding:15px 17px;border-radius:14px;background:#57e3b10c;border:1px solid #57e3b133;color:#b8c9dc;font-size:13px;line-height:1.6}
+footer{text-align:center;color:#74859d;font-size:12px;padding:24px;border-top:1px solid #ffffff12}
+#gamebox{display:none;margin-top:22px;background:var(--panel);border:1px solid #ffffff20;border-radius:18px;padding:20px}#gamebox h3{margin-top:0}#playarea{min-height:100px;display:grid;place-items:center;background:#080d18;border-radius:12px;padding:18px;margin:12px 0;text-align:center}.action{background:var(--mint);color:#06251b;border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}
+@media(max-width:520px){header{padding:14px 16px}.hero{padding:28px 20px}.hero:after{right:2%;top:8%;opacity:.1}}
+</style>
+</head>
+<body>
+<header><div class="logo">BDI32<span>BET</span></div><div class="demo">● DEMO ARCADE</div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">WELCOME TO THE ARCADE</div>
+<h1>Play for fun.<br><span style="color:var(--gold)">Chase your high score.</span></h1>
+<p>মজার ছোট ছোট গেম খেলো, নিজের স্কোর বাড়াও এবং বন্ধুদের সঙ্গে তুলনা করো। এখানে কোনো টাকা দিয়ে খেলা, বাজি বা cash-out নেই।</p>
+<div class="score">⭐ Practice score: <b id="score">0</b></div>
+</section>
+<div class="section-head"><h2>তোমার গেমস</h2><small>Skill-based mini games</small></div>
+<section class="games">
+<article class="game"><div class="emoji">🧠</div><h3>Memory Match</h3><p>মনে রাখার ক্ষমতা পরীক্ষা করো—একই জোড়া কার্ড খুঁজে বের করো।</p><button onclick="startMemory()">Play game</button></article>
+<article class="game"><div class="emoji">⚡</div><h3>Reaction Test</h3><p>সবুজ সংকেত দেখলেই দ্রুত ট্যাপ করো। নিজের সেরা সময় beat করো।</p><button onclick="startReaction()">Play game</button></article>
+<article class="game"><div class="emoji">🔢</div><h3>Number Puzzle</h3><p>ছোট্ট নাম্বার চ্যালেঞ্জে সঠিক উত্তর বের করে পয়েন্ট অর্জন করো।</p><button onclick="startPuzzle()">Play game</button></article>
+</section>
+<section id="gamebox"><h3 id="gameTitle">Game</h3><div id="playarea">একটি গেম বেছে নাও।</div><div id="controls"></div></section>
+<div class="notice">ℹ️ এটি একটি বিনোদনমূলক ডেমো আর্কেড। স্কোর শুধু গেমের ভেতরের অনুশীলনের জন্য; এর কোনো আর্থিক মূল্য নেই এবং এটি কেনা, বিক্রি বা তোলা যায় না।</div>
+</main>
+<footer>© 2026 BDI32BET · Demo arcade experience</footer>
+<script>
+let score=0, reactionTimer=null, started=0;
+function addScore(n){score+=n;document.getElementById('score').textContent=score}
+function show(title,content,controls=''){document.getElementById('gamebox').style.display='block';document.getElementById('gameTitle').textContent=title;document.getElementById('playarea').innerHTML=content;document.getElementById('controls').innerHTML=controls;document.getElementById('gamebox').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function startPuzzle(){let a=2+Math.floor(Math.random()*8),b=2+Math.floor(Math.random()*8),answer=a+b;show('Number Puzzle',`${a} + ${b} = ?`,`<input id="ans" type="number" inputmode="numeric" placeholder="তোমার উত্তর" style="padding:11px;border-radius:9px;border:1px solid #52627a;background:#080d18;color:white"><button class="action" onclick="checkPuzzle(${answer})">Check</button><span id="feedback" style="margin-left:10px"></span>`)}
+function checkPuzzle(x){let ok=Number(document.getElementById('ans').value)===x;document.getElementById('feedback').textContent=ok?'সঠিক! +10 ⭐':'আবার চেষ্টা করো';if(ok){addScore(10);setTimeout(startPuzzle,900)}}
+function startReaction(){show('Reaction Test','শুরু করতে নিচের বোতাম চাপো।','<button class="action" onclick="armReaction()">Start</button>')}
+function armReaction(){clearTimeout(reactionTimer);show('Reaction Test','🟠 অপেক্ষা করো…','<button class="action" disabled>Wait for green</button>');let area=document.getElementById('playarea');reactionTimer=setTimeout(()=>{started=Date.now();area.innerHTML='<button class="action" style="background:#57e3b1" onclick="hitReaction()">TAP NOW!</button>'},1200+Math.random()*2500)}
+function hitReaction(){if(!started)return;let ms=Date.now()-started;started=0;let pts=ms<350?15:ms<600?10:5;addScore(pts);show('Reaction Test',`তোমার সময়: <b>${ms} ms</b><br>স্কোর +${pts} ⭐`,'<button class="action" onclick="armReaction()">Try again</button>')}
+function startMemory(){let icons=['🍀','🚀','🎯','🌟'],deck=[...icons,...icons].sort(()=>Math.random()-.5),open=[],done=[];show('Memory Match','কার্ডে ট্যাপ করে জোড়া মেলাও।','<div id="cards" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div>');let wrap=document.getElementById('cards');deck.forEach((v,i)=>{let b=document.createElement('button');b.textContent='？';b.style.cssText='font-size:24px;padding:14px 4px;border-radius:10px;border:1px solid #ffffff22;background:#17243a;color:white;cursor:pointer';b.onclick=()=>{if(open.length===2||done.includes(i)||open.includes(i))return;b.textContent=v;open.push(i);if(open.length===2){if(deck[open[0]]===deck[open[1]]){done.push(...open);open=[];if(done.length===8){addScore(20);document.getElementById('playarea').innerHTML='সব জোড়া মিলেছে! +20 ⭐'}}else{let pair=[...open];setTimeout(()=>{pair.forEach(k=>wrap.children[k].textContent='？');open=[]},650)}}};wrap.appendChild(b)})}
+</script>
+</body>
+</html>
